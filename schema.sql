@@ -1,0 +1,24 @@
+CREATE DATABASE IF NOT EXISTS chess_club_db;
+USE chess_club_db;
+
+CREATE TABLE users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  full_name VARCHAR(100) NOT NULL,
+  email VARCHAR(120) NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  rating INT DEFAULT 1200,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE matches (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  opponent_name VARCHAR(100) NOT NULL,
+  result ENUM('Win', 'Draw', 'Loss') NOT NULL,
+  opening_name VARCHAR(120) NOT NULL,
+  eco_code VARCHAR(10) NOT NULL,
+  move_count INT NOT NULL,
+  match_date DATE NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_matches_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);

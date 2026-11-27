@@ -1,0 +1,28 @@
+:root {
+  --bg-color: #f8f9fa;
+  --text-color: #212529;
+  --card-bg: #ffffff;
+}
+
+body.dark-mode {
+  --bg-color: #12161f;
+  --text-color: #e9ecef;
+  --card-bg: #1c2230;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.card, .table {
+  background-color: var(--card-bg);
+  color: var(--text-color);
+}
+
+body.dark-mode .table {
+  --bs-table-bg: #1c2230;
+  --bs-table-color: #e9ecef;
+  --bs-table-border-color: #2d3548;
+}
